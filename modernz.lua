@@ -2215,7 +2215,9 @@ end
 local function set_volume(slider_pos)
     local volume = slider_pos
     if user_opts.volume_control_type == "logarithmic" then
-        volume = slider_pos^2 / 100
+        local volume_max = mp.get_property_number("volume-max", 100)
+        if not volume_max or volume_max <= 0 then volume_max = 100 end
+        volume = slider_pos^2 / volume_max
     end
     return math.floor(volume)
 end
@@ -2648,6 +2650,11 @@ local function draw_seekbar_progress(element, elem_ass)
     local xp = get_slider_ele_pos_for(element, pos)
     local slider_lo = element.layout.slider
     local elem_geo = element.layout.geometry
+    -- Slider handles are inset from the track edges. At the maximum value,
+    -- extend the filled portion to the physical end of the track.
+    if pos >= element.slider.max.value then
+        xp = elem_geo.w
+    end
     local radius = slider_lo.radius
 
     if slider_lo.nibbles_style == "gap" and element.name == "seekbar" then
@@ -6070,7 +6077,8 @@ local function osc_init()
     ne.slider.seekRangesF = function() return nil end
     ne.slider.posF = function ()
         if user_opts.volume_control_type ~= "logarithmic" then return state.volume end
-        return state.volume and math.sqrt(state.volume * 100) or 0
+        -- Keep the logarithmic mapping in the same 0..volume_max range as the slider.
+        return state.volume and math.sqrt(state.volume * volume_max) or 0
     end
     ne.eventresponder["mouse_move"] = function (element)
         local pos = get_slider_value(element)
