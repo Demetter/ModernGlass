@@ -117,3 +117,8 @@ Based on [ModernZ](https://github.com/Samillion/ModernZ) by Samillion, which com
 ## License
 
 [LGPL-2.1](LICENSE), like mpv's osc.lua. Inter is under the [SIL Open Font License 1.1](fonts/Inter-LICENSE.txt), Fluent System Icons under [MIT](https://github.com/microsoft/fluentui-system-icons?tab=MIT-1-ov-file#readme) and Material Symbols under [Apache 2.0](https://github.com/google/material-design-icons?tab=Apache-2.0-1-ov-file#readme).
+
+
+## Community variants
+
+- [mpv-liquid-glass](https://github.com/zmtfxxss/mpv-liquid-glass) - a customized variant of ModernGlass: liquid glass for the right-click context menu and the volume tooltip, a full-width bottom panel, and a `glass_liquid` option ("full" layered liquid glass / "lite" light frost).
